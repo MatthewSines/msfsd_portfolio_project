@@ -1,0 +1,86 @@
+/* Simple accessible styles for Intro Web */
+:root{--max-width:900px;--accent:#005fcc;--bg:#f7f8fb;--text:#111}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;color:var(--text);background:var(--bg);margin:0;display:flex;flex-direction:column;align-items:center}
+.container{width:100%;max-width:var(--max-width);padding:1rem}
+
+header{width:100%;background:#fff;border-bottom:1px solid #e6e9ee;position:sticky;top:0;z-index:50}
+header nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem}
+header h2{margin:0;font-size:1.125rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.75rem}
+nav a{color:var(--text);text-decoration:none;padding:.35rem .5rem;border-radius:4px}
+nav a:hover,nav a:focus{background:rgba(0,95,204,0.06);outline:none}
+nav a[aria-current="page"]{font-weight:600;color:var(--accent)}
+
+main,article,section{width:100%}
+main .container,article .container,section .container{background:#fff;padding:1rem;border-radius:6px;margin:1rem 0;box-shadow:0 1px 2px rgba(16,24,40,0.04)}
+h1{margin:0 0 .5rem}
+h2{margin:0 0 .5rem}
+
+form div{margin-bottom:.75rem}
+label{display:inline-block;margin-bottom:.25rem;font-weight:600}
+input[type="text"],input[type="email"],textarea{width:100%;padding:.5rem;border:1px solid #d6d9e0;border-radius:4px;background:#fff}
+button{background:var(--accent);color:#fff;padding:.6rem .9rem;border:none;border-radius:6px;cursor:pointer}
+button:hover,button:focus{background:#0047b3}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Navigation toggle (hamburger) */
+.nav-toggle{display:none;background:transparent;border:0;font-size:1.25rem;padding:.25rem;color:var(--text);cursor:pointer}
+.nav-toggle:focus{outline:none}
+
+/* Skip link and focus styles */
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:static;left:auto;width:auto;height:auto;padding:.5rem;background:var(--accent);color:#fff;z-index:1000;border-radius:4px}
+:focus{outline:3px solid var(--accent);outline-offset:2px}
+
+@media(min-width:640px){main .container,article .container,section .container{padding:1.25rem}}
+
+/* Responsive two-column layout using flexbox */
+.layout{display:flex;flex-direction:column;gap:1rem;width:100%;padding:0 1rem}
+.primary{order:1}
+.secondary{order:2}
+.secondary .container{margin:0}
+
+/* Tweak: use a slightly smaller breakpoint and adjusted column widths */
+@media(min-width:780px){
+	.layout{flex-direction:row;align-items:flex-start;padding:0}
+	.primary{flex:3;margin-right:1rem}
+	.secondary{flex:1;max-width:360px}
+}
+
+/* Small-screen nav behavior: hide links behind hamburger */
+@media(max-width:779px){
+	.nav-toggle{display:inline-block}
+	#site-nav{display:none}
+	#site-nav.open{display:block}
+	#site-nav ul{display:block}
+	nav ul{flex-direction:column;gap:.25rem}
+}
+
+/* Projects card grid */
+.projects-grid{display:flex;flex-wrap:wrap;gap:1rem;padding:0;margin:0;list-style:none}
+.project-card{background:#fff;padding:1rem;border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,0.06);flex:1 1 calc(50% - 1rem);min-width:220px}
+.project-card h3{margin:0 0 .5rem;font-size:1rem}
+.project-card p{margin:0;color:#334155}
+
+@media(min-width:1100px){
+	.project-card{flex:1 1 calc(33.333% - 1rem)}
+}
+/* Skills list with ::before icons */
+.skills-list{list-style:none;padding:0;margin:0}
+.skills-list li{padding-left:2rem;margin-bottom:.75rem;position:relative;line-height:1.5}
+.skills-list li::before{content:'';position:absolute;left:0;top:0;width:1.5rem;height:1.5rem;margin-right:.5rem}
+
+/* Icon for each skill using ::before */
+.skills-list li[data-skill="html"]::before{content:'🏗'}
+.skills-list li[data-skill="css"]::before{content:'🎨'}
+.skills-list li[data-skill="a11y"]::before{content:'♿'}
+.skills-list li[data-skill="js"]::before{content:'⚡'}
+.skills-list li[data-skill="ts"]::before{content:'🔷'}
+.skills-list li[data-skill="react"]::before{content:'⚛️'}
+.skills-list li[data-skill="node"]::before{content:'🖥'}
+.skills-list li[data-skill="testing"]::before{content:'✅'}
+.skills-list li[data-skill="perf"]::before{content:'🚀'}
+.skills-list li[data-skill="git"]::before{content:'🔧'}

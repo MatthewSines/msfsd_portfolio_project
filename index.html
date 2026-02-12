@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Intro Web</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+        <nav aria-label="Main navigation">
+            <h2>Intro Web</h2>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only">Toggle navigation</span>
+            </button>
+            <div id="site-nav">
+                <ul>
+                    <li><a href="#" aria-current="page">Home</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1" class="layout">
+        <div class="primary container">
+            <h1>Welcome</h1>
+            <p>Basic HTML structure for /home/zaphod/msfsdev/intro_web/portwebactivity/index.html</p>
+
+            <section id="projects" aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Projects</h2>
+                <ul class="projects-grid">
+                    <li class="project-card">
+                        <h3><a href="#">Project Alpha</a></h3>
+                        <p>Responsive UI prototype demonstrating flexbox layout and accessibility best practices.</p>
+                    </li>
+                    <li class="project-card">
+                        <h3><a href="#">Project Beta</a></h3>
+                        <p>Small JS widget for form validation and progressive enhancement.</p>
+                    </li>
+                    <li class="project-card">
+                        <h3><a href="#">Project Gamma</a></h3>
+                        <p>Static site template with performance and SEO improvements.</p>
+                    </li>
+                    <li class="project-card">
+                        <h3><a href="#">Project Delta</a></h3>
+                        <p>Experiment repository for CSS utilities and component patterns.</p>
+                    </li>
+                </ul>
+            </section>
+            
+            <section id="skills" aria-labelledby="skills-heading">
+                <h2 id="skills-heading">Skills</h2>
+                <ul class="skills-list">
+                    <li data-skill="html">HTML5 &amp; Semantic Markup</li>
+                    <li data-skill="css">CSS3 (Flexbox, Grid, Responsive Layouts)</li>
+                    <li data-skill="a11y">Accessible UI / ARIA</li>
+                    <li data-skill="js">JavaScript (ES6+)</li>
+                    <li data-skill="ts">TypeScript</li>
+                    <li data-skill="react">React / Component Design</li>
+                    <li data-skill="node">Node.js &amp; Express</li>
+                    <li data-skill="testing">Testing (Jest, RTL)</li>
+                    <li data-skill="perf">Performance optimization</li>
+                    <li data-skill="git">Version control (Git) &amp; CI/CD</li>
+                </ul>
+            </section>
+        </div>
+
+        <aside class="secondary container" aria-label="Sidebar">
+            <article>
+                <h2>Getting Started</h2>
+                <p>This article provides a brief introduction and next steps for the project.</p>
+            </article>
+
+            <section id="about">
+                <h2>About Me</h2>
+                <p>I’m a web developer focused on building accessible, responsive interfaces with HTML, CSS, and JavaScript. I enjoy solving problems, writing clean maintainable code, and collaborating on projects that deliver real user value.</p>
+            </section>
+
+            <section id="contact">
+                <h2 id="contact-heading">Contact</h2>
+                <form action="#" method="post" aria-labelledby="contact-heading">
+                    <div>
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" name="subject">
+                    </div>
+                    <div>
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="6" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" aria-label="Send message">Send</button>
+                    </div>
+                </form>
+            </section>
+        </aside>
+    </main>
+<footer role="contentinfo">
+    <p>&copy; 2026 Intro Web — All rights reserved.</p>
+</footer>
+<script>
+    (function(){
+        const btn = document.querySelector('.nav-toggle');
+        const nav = document.getElementById('site-nav');
+        if(!btn||!nav) return;
+        btn.addEventListener('click',()=>{
+            const open = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    })();
+</script>
+<script src="script.js"> </script>
+</body>
+</html>
